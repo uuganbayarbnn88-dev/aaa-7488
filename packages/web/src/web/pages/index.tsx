@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Instagram, Minus, Plus, ShoppingBag, X } from 'lucide-react';
+import { SiteSound } from '../components/site-sound';
 import { image, money, products, store, type Product } from '../lib/catalog';
 
 type Bag = Record<string, number>;
@@ -32,11 +33,24 @@ function Index() {
   return <div id="home" className="storefront">
     <header className="site-header"><div className="wrap nav-inner"><Logo/><nav aria-label="Үндсэн цэс"><a href="#home">Home</a><a href="#collection">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><button className="nav-bag" aria-label={`Сагс, ${count} бараа`} onClick={() => setPanel(true)}><ShoppingBag size={14}/>{count > 0 && <span>{count}</span>}</button></nav></div></header>
     <main>
-      <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow">Handmade audio jewelry</p><h1 id="hero-title"><img src={image('ethernyx-wordmark')} alt="ETHERNYX"/></h1><p className="hero-tagline">Wired different</p><a className="btn primary" href="#collection">Shop now</a></div></section>
+      <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow">Handmade audio jewelry</p><h1 id="hero-title"><img src={image('ethernyx-hero-mark')} width={826} height={384} alt="ETHERNYX"/></h1><p className="hero-tagline">Wired different</p><a className="btn primary" href="#collection">Shop now</a><SiteSound/></div></section>
       <section id="collection" className="collection"><div className="section-head"><p className="section-label">Discover</p><h2>The Collection</h2></div>
       <div className="product-grid">{products.map(p => <article className="product-card" key={p.id}><button className="product-image" onClick={() => view(p)} aria-label={`${p.name} — зураг үзэх`}><img src={image(p.images[0])} alt={p.name} loading="lazy"/></button><div className="card-info"><button className="product-name" onClick={() => view(p)}>ETHERNYX — {p.short}</button><strong>{money(p.price)}</strong><button className="btn quick-add" onClick={() => add(p)} aria-label={`${p.name} сагсанд нэмэх`}>Add to cart</button></div></article>)}</div></section>
       <section id="about" className="text-section about"><p className="section-label">About Ethernyx</p><h2>Wired Different.</h2><p className="about-copy">ETHERNYX is a handmade audio jewelry brand created for those who see sound as a part of their style.</p></section>
-      <section id="contact" className="text-section contact"><h2>Let’s Connect.</h2><InstagramLink>Instagram <ArrowUpRight size={12}/></InstagramLink></section>
+      <section id="contact" className="text-section contact">
+        <h2>ETHERNYX</h2>
+        <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-8">
+          {[
+            ['Instagram', store.instagram],
+            ['TikTok', store.tiktok],
+            ['Facebook', store.facebook],
+          ].map(([label, href]) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+              {label} <ArrowUpRight size={12} aria-hidden="true"/>
+            </a>
+          ))}
+        </div>
+      </section>
     </main>
     <footer><span>© {new Date().getFullYear()} ETHERNYX</span></footer>
     {panel && <Dialog title={`Таны сагс (${count})`} drawer close={() => setPanel(false)}><div className="cart-list">{bagItems.length ? bagItems.map(p => <div className="cart-row" key={p.id}><img src={image(p.images[0])} alt=""/><div><strong>{p.name}</strong><span>{money(p.price)}</span><div className="qty"><button aria-label="Тоо хасах" onClick={() => change(p.id, -1)}><Minus size={14}/></button><b>{bag[p.id]}</b><button aria-label="Тоо нэмэх" onClick={() => change(p.id, 1)}><Plus size={14}/></button></div></div><button className="circle-btn" onClick={() => change(p.id, -bag[p.id])} aria-label={`${p.name} сагснаас хасах`}><X size={17}/></button></div>) : <div className="empty"><ShoppingBag size={37}/><strong>Таны сагс хоосон байна</strong><button className="btn dark" onClick={() => { setPanel(false); document.getElementById('collection')?.scrollIntoView(); }}>Чихэвч үзэх <ArrowRight size={16}/></button></div>}</div>{count > 0 && <div className="cart-bottom"><p><span>Нийт</span><strong>{money(total)}</strong></p><InstagramLink className="btn dark"><Instagram size={16}/> Instagram-аар холбогдох <ArrowUpRight size={15}/></InstagramLink><small>Энд төлбөр авахгүй. Захиалгаа Instagram-аар лавлаарай.</small></div>}</Dialog>}

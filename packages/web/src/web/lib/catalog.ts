@@ -1,5 +1,7 @@
 export const store = {
   name: 'ETHERNYX', instagram: 'https://www.instagram.com/ethernyx.official/',
+  tiktok: 'https://www.tiktok.com/@ethernyx_',
+  facebook: 'https://www.facebook.com/ethernyx.official',
   handle: '@ethernyx.official',
 };
 export const products = [
