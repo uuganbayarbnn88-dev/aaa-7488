@@ -6,6 +6,12 @@ Frame update: thin violet outline around the storefront, with the strongest purp
 
 The full navigation header stays pinned at the top when scrolling. Section links account for its responsive height so headings remain visible below the header and the purple frame.
 
-Hero update: use the supplied chrome ETHERNYX artwork as the main wordmark, trimming empty margins and blending out the dark background. Keep the compact navigation wordmark and existing hero copy.
+Hero update: use the latest higher-resolution chrome ETHERNYX artwork as the main wordmark, trimming empty margins and blending out the dark background. Keep the compact navigation wordmark and existing hero copy.
 
 Sound update: keep the small sound control under the hero CTA. Use the supplied MP3 for opt-in looping playback, with no video or player panel.
+
+Checkout update: bank transfer only, flat 5,000 ₮ delivery, guest phone and address collection. The cart shows the full total and links to a dedicated checkout page. The page opens with the phone and delivery address form beside the order total, stacked on mobile. Bank details, transfer reference and payment instructions appear only after the order is saved. Use square-edged charcoal panels, white serif headings, and a violet accent matching the storefront frame.
+
+Transfer notice: the buyer clicks «Шилжүүлэг хийсэн» after sending a transfer. Send one plain-text notification to the configured merchant Gmail with order details, phone and address. On provider acceptance, show «Мэдэгдэл илгээгдлээ» and explain that payment is not automatically verified. If sending fails, retain the receipt and allow a throttled retry. The merchant checks the bank statement independently; there is no admin console.
+
+Checkout save repair: after server save, scroll to the payment step and focus its heading. Leave the form and cart intact on failure, distinguish input validation from service unavailability, and never ask the customer to transfer after a failed save.

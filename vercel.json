@@ -3,5 +3,15 @@
   "framework": "vite",
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build:web",
-  "outputDirectory": "packages/web/dist"
+  "outputDirectory": "packages/web/dist",
+  "rewrites": [
+    {
+      "source": "/api/rpc/:path*",
+      "destination": "/api/rpc?rpcPath=:path*"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/index.html"
+    }
+  ]
 }
