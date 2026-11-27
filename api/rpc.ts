@@ -1,6 +1,6 @@
 import app from '../packages/web/src/api/index';
 
-export default {
+Bun.serve({
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     const path = url.searchParams.get('rpcPath') ?? url.pathname.replace(/^\/api\/rpc\//, '');
@@ -12,4 +12,4 @@ export default {
     response.headers.set('Cache-Control', 'no-store');
     return response;
   },
-};
+});
